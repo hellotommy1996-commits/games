@@ -4,11 +4,12 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -196,11 +197,15 @@ class PreparePagesTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(snapshot(source), before)
         entry = (self.output / "index.html").read_text(encoding="utf-8")
-        for reference in ["mobile.css", "mobile.js", "Build/UnityLoader.js", "Build/WebGL.json"]:
-            self.assertIn(f'"{reference}"', entry)
-            self.assertTrue(urljoin("https://example.invalid/repository/", reference).startswith(
-                "https://example.invalid/repository/"
-            ))
+        references = re.findall(r'(?:src|href|data-build-url)="([^"]+)"', entry)
+        for expected in ["mobile.css", "mobile.js", "Build/UnityLoader.js", "Build/WebGL.json"]:
+            matches = [reference for reference in references if urlsplit(reference).path == expected]
+            self.assertEqual(len(matches), 1, expected)
+            parsed = urlsplit(matches[0])
+            self.assertEqual((parsed.scheme, parsed.netloc), ("", ""))
+            resolved = urljoin("https://example.invalid/repository/", matches[0])
+            self.assertEqual(urlsplit(resolved).path, f"/repository/{expected}")
+            self.assertTrue((self.output / expected).is_file())
         config = json.loads((self.output / "Build/WebGL.json").read_text(encoding="utf-8"))
         for key, (compressed, expanded) in ASSETS.items():
             self.assertEqual(config[key], expanded)
