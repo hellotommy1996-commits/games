@@ -37,8 +37,8 @@
     phase = 'error';
     panel.hidden = false;
     progress.hidden = true;
-    status.textContent = '加载未完成，请检查连接后重试。';
-    start.textContent = '重新加载';
+    status.textContent = 'Loading failed. Check your connection and try again.';
+    start.textContent = 'Reload';
     start.disabled = false;
   }
 
@@ -68,13 +68,13 @@
     phase = 'loading';
     start.disabled = true;
     progress.hidden = false;
-    status.textContent = '正在准备战车… 0%';
+    status.textContent = 'Loading game... 0%';
     lastAdvance = Date.now();
     loadingTimer = setInterval(function () {
       if (phase === 'loading' && Date.now() - lastAdvance > 90000) {
-        status.textContent = '加载较慢，可以继续等待，或重新加载。';
+        status.textContent = 'Loading is taking longer. Keep waiting or reload.';
         start.dataset.retry = 'true';
-        start.textContent = '重新加载';
+        start.textContent = 'Reload';
         start.disabled = false;
       }
     }, 2000);
@@ -96,13 +96,13 @@
             if (phase === 'loading') start.disabled = true;
           }
           progress.value = value;
-          status.textContent = '正在准备战车… ' + Math.round(value * 100) + '%';
+          status.textContent = 'Loading game... ' + Math.round(value * 100) + '%';
           if (value >= 1 && phase === 'loading') {
             phase = 'ready';
             clearInterval(loadingTimer);
             start.disabled = false;
-            start.textContent = '进入游戏';
-            status.textContent = '准备就绪，点击进入并开启声音。';
+            start.textContent = 'Enter Game';
+            status.textContent = 'Ready. Tap Enter Game to enable sound.';
           }
           resize();
         },
