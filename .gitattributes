@@ -1,0 +1,5 @@
+# Preserve the verified release bytes across Windows and Linux checkouts.
+site/** -text
+*.py text eol=lf
+*.yml text eol=lf
+*.md text eol=lf

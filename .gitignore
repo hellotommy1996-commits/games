@@ -1,0 +1,4 @@
+/_public/
+/.pages-build-*/
+__pycache__/
+*.py[cod]

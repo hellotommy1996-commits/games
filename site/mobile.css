@@ -1,0 +1,17 @@
+:root{color-scheme:dark;font-family:Arial,"Microsoft YaHei",sans-serif;background:#15120e;color:#f0dfb8}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#100e0b}
+#gameStage{position:relative;flex:none;background:#000;overflow:hidden}
+#unityContainer,#unityContainer canvas{width:100%!important;height:100%!important;display:block;touch-action:none;outline:none}
+.overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 35%,#4c3a25 0,#211b14 65%)}
+.panel{width:min(520px,94vw);padding:24px 32px;text-align:center;border:2px solid #8e6d3b;box-shadow:0 0 0 5px #1a150f,0 20px 70px #0008;background:#2c241b;border-radius:12px}
+.eyebrow{margin:0;color:#c5a36d;font-size:12px;letter-spacing:3px}h1{margin:8px 0 12px;color:#ff962d;font-size:clamp(30px,7vw,50px);font-weight:900;text-shadow:3px 3px #100c08}h2{font-size:23px;margin:12px 0}
+p{line-height:1.55;margin:10px 0;font-size:14px}.hint{font-size:12px;color:#bba682;margin:14px 0 0}
+button{font-family:inherit;font-weight:700;font-size:18px;border:2px solid #c99042;border-radius:7px;background:#d67b23;color:#1b130b;min-height:48px;min-width:172px;padding:10px 22px;cursor:pointer;touch-action:manipulation;box-shadow:0 4px #654321}
+button:active{transform:translateY(2px);box-shadow:0 2px #654321}button:disabled{opacity:.55;cursor:wait}button:focus-visible{outline:3px solid #fbe0ad;outline-offset:4px}
+progress{display:block;width:100%;height:12px;margin:15px 0;accent-color:#ed8e25}
+#rotateNotice{z-index:30;background:#19150ff5}.phone{display:block;font-size:64px;color:#ee982b;line-height:1}.rotate-panel p{color:#cdbb9c}
+.fullscreen{position:fixed;z-index:20;top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));min-width:48px;min-height:32px;padding:5px 9px;font-size:11px;background:#211b14c9;color:#ead8b4;border-color:#a17c46;box-shadow:none;opacity:.7}
+@media(max-height:430px) and (orientation:landscape){.panel{padding:15px 28px}.eyebrow{font-size:10px}h1{font-size:35px;margin:4px 0}p{margin:6px 0}.hint{margin-top:8px}}
